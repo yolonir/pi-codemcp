@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.1.0](https://github.com/yolonir/pi-codemcp/compare/v2.0.2...v2.1.0) (2026-11-30)
+
+
+### Features
+
+* pre-import supported stdlib modules in sandbox programs ([#80](https://github.com/yolonir/pi-codemcp/issues/80)) ([e9b6585](https://github.com/yolonir/pi-codemcp/commit/e9b6585436b435d3d85616585cbae7509e92978c))
+
+
+### Bug Fixes
+
+* update Python, TypeScript, and GitHub Actions dependencies ([#81](https://github.com/yolonir/pi-codemcp/issues/81)) ([c236b1c](https://github.com/yolonir/pi-codemcp/commit/c236b1c596c577623da6f3862a15e4296b665a11))
+
 ## [2.0.2](https://github.com/yolonir/pi-codemcp/compare/v2.0.1...v2.0.2) (2026-11-03)
 
 
