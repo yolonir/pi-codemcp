@@ -32,6 +32,7 @@ from .sandbox_api import (
     EXPECT_OBJECT_NAME,
     EXPECT_STRING_NAME,
     INSPECT_JSON_NAME,
+    SANDBOX_IMPORTS,
 )
 from .tool_catalog import referenced_calls, referenced_namespaces, schema_path_summary
 
@@ -1090,8 +1091,10 @@ def _wrap_code(
         invocation = "await __codemcp_main(input)\n"
     else:
         invocation = "await __codemcp_main()\n"
+    # Imports follow the body so the user's own line numbers stay put in diagnostics.
     return (
         f"async def __codemcp_main({signature}){return_annotation}:\n"
         f"{textwrap.indent(normalized, '    ')}\n\n"
+        f"{SANDBOX_IMPORTS}\n\n"
         f"{invocation}"
     )

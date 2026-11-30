@@ -752,7 +752,6 @@ async def test_documented_asyncio_gather_surface_executes() -> None:
 
     response = await MontyExecutor(catalog()).execute(
         """
-        import asyncio
         first, second = await asyncio.gather(
             alpha.get({"id": "one"}),
             alpha.get({"id": "two"}),

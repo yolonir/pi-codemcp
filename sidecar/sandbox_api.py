@@ -16,6 +16,10 @@ SANDBOX_CAPABILITY_STUB = (
     "# itertools.batched, base64, dataclasses, and user-defined classes.\n"
     "# Unavailable: yield, gzip, asyncio.create_task, __import__."
 )
+# Imported into every program so the capability set needs no explicit import.
+SANDBOX_IMPORTS = (
+    "import asyncio\nimport base64\nimport collections\nimport dataclasses\nimport itertools"
+)
 INSPECT_JSON_STUB = (
     "def inspect_json(value: JsonValue, *, "
     "samples: Literal[1, 2, 3] = 2, "
