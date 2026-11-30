@@ -623,7 +623,7 @@ class MontyExecutor:
                 f"Execution timed out after {context.settings.timeout_seconds:g}s",
             )
         limits: pydantic_monty.ResourceLimits = {
-            "max_duration_secs": remaining,
+            "max_feed_duration_secs": remaining,
             "max_memory": context.settings.max_memory_bytes,
         }
         if context.progress is not None:

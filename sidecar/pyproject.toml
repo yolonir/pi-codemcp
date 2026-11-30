@@ -4,30 +4,31 @@ version = "0.1.0"
 description = "Python sidecar for pi-codemcp"
 requires-python = ">=3.13"
 dependencies = [
-  "fastmcp==4.1.4",
-  "httpx2==2.16.0",
-  "pydantic==2.13.5",
-  "pydantic-monty==0.0.23",
-  "py-key-value-aio[filetree,pydantic]==0.4.6",
+  "fastmcp==4.2.6",
+  "httpx2==2.16.2",
+  "pydantic==2.14.4",
+  "pydantic-monty==1.7.0",
+  "py-key-value-aio[filetree,pydantic]==0.5.0",
   "rapidfuzz==3.14.6",
 ]
 
 [dependency-groups]
 dev = [
-  "mypy==2.3.1",
-  "prek==0.5.3",
-  "pytest==9.1.1",
-  "pytest-asyncio==1.4.0",
-  "ruff==0.16.8",
-  "ty==0.0.83",
+  "mypy==2.4.1",
+  "prek==0.5.12",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "ruff==0.17.6",
+  "ty==0.0.114",
 ]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 pythonpath = [".."]
 
 [tool.ruff]
-required-version = "==0.16.8"
+required-version = "==0.17.6"
 target-version = "py313"
 line-length = 100
 src = ["sidecar"]
@@ -122,7 +123,6 @@ enable_error_code = [
 init_forbid_extra = true
 init_typed = true
 warn_required_dynamic_aliases = true
-warn_untyped_fields = true
 
 [tool.ty.rules]
 all = "error"

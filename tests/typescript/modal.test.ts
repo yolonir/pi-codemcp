@@ -37,7 +37,11 @@ const theme = {
   bold: (text: string) => text,
 } as unknown as Theme;
 
-function renderWithRows(component: Component | undefined, width: number, rows: number): string[] {
+function renderWithRows(
+  component: Component | undefined,
+  width: number,
+  rows: number,
+): readonly string[] {
   const descriptor = Object.getOwnPropertyDescriptor(process.stdout, "rows");
   Object.defineProperty(process.stdout, "rows", { value: rows, configurable: true });
   try {

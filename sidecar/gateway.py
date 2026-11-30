@@ -54,7 +54,7 @@ from .stats import OperationFailure, OperationObservation, StatsStore
 from .tool_catalog import ToolCatalog, referenced_calls, referenced_namespaces, schema_path_summary
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncIterator, Awaitable, Callable, Iterable
+    from collections.abc import AsyncGenerator, Awaitable, Callable, Iterable
     from pathlib import Path
 
     from fastmcp.client.transports import ClientTransport
@@ -1636,7 +1636,7 @@ def _runtime_paths() -> tuple[Path, Path, Path, Path, Path, Path | None]:
 
 
 @asynccontextmanager
-async def lifespan(_: FastMCP[None]) -> AsyncIterator[None]:
+async def lifespan(_: FastMCP[None]) -> AsyncGenerator[None]:
     (
         config_path,
         oauth_dir,
