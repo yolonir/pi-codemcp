@@ -1,0 +1,38 @@
+[config]
+model = "openrouter/google/gemini-4-neon"
+fallback_models = ["openrouter/pareto-code"]
+output_run_details = true
+output_run_cost = true
+ignore_pr_title = ["^\\[Auto\\]", "^chore\\(main\\): release "]
+ignore_pr_source_branches = ["^release-please--"]
+skip_unchanged_diff = true
+
+[github_action_config]
+auto_describe = false
+auto_review = true
+auto_improve = true
+pr_actions = ["opened", "reopened", "ready_for_review"]
+
+[pr_reviewer]
+inline_key_issues = true
+require_tests_review = true
+require_security_review = true
+require_estimate_effort_to_review = true
+persistent_comment = true
+persistent_finding_state = true
+extra_instructions = """\
+Focus on correctness, type safety, MCP/OAuth security, Pydantic Monty sandbox \
+isolation, and Bun/uv runtime compatibility. Follow AGENTS.md conventions \
+(no build step, Bun for TypeScript, uv with locked sidecar/uv.lock for Python, \
+no type-check suppression comments, Conventional Commit PR titles for Release Please)."""
+
+[pr_code_suggestions]
+committable_code_suggestions = true
+
+[pr_description]
+generate_ai_title = false
+add_original_user_description = true
+publish_labels = false
+
+[ignore]
+glob = ["bun.lock", "sidecar/uv.lock"]
