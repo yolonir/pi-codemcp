@@ -36,7 +36,7 @@ jobs:
 
       - name: Update release pull request or create release
         id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           target-branch: main
@@ -60,7 +60,7 @@ jobs:
           ref: ${{ needs.release_please.outputs.tag_name }}
 
       - name: Install Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.19.0
           registry-url: https://registry.npmjs.org
